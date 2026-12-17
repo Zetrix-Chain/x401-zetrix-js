@@ -9,6 +9,9 @@ Wraps the Zetrix OID4VP backend so any Node API can **require and verify** an x4
 2. **Verify** — `X401Verifier.verify()` parses the `PROOF-RESPONSE` on the retry and
    verifies HMAC (shared callback secret) + timestamp freshness + session binding + status.
 
+From 0.3.0 the package also has the x401 v2 service verifier; see
+[x401 version 2 (AVG)](#x401-version-2-avg).
+
 > The wallet/holder counterpart is **Part B — [`x401-zetrix-client`](../client)**, which
 > answers a `PROOF-REQUEST` and produces the `PROOF-RESPONSE`.
 
@@ -97,9 +100,43 @@ const verifier = new X401Verifier(config, {
 A replayed `request_id` is rejected with `SESSION_MISMATCH`. A throwing `onVerify` never
 affects the verification result.
 
+## x401 version 2 (AVG)
+
+From 0.3.0 the package also has the x401 v2 service verifier, next to the v1 API above (dual mode).
+The service reads its tools and tiers from its own agent card in the Zetrix Registry, asks AVG for
+the challenge, checks AVG's signed verdict and issues proof tokens.
+
+```ts
+import express from 'express'
+import { X401ServiceVerifier, requireServiceProof, serviceProofEndpoint } from 'x401-zetrix-server'
+
+const verifier = new X401ServiceVerifier({
+  avgUrl: process.env.AVG_URL!,
+  avgApiKey: process.env.AVG_API_KEY,          // never hard-code; leave out for a Local AVG
+  audience: process.env.AVG_SERVICE_ID!,
+  serviceDid: process.env.SERVICE_DID!,
+  registryUrl: process.env.REGISTRY_URL!,
+  proofEndpoint: 'https://api.example-service.test/x401/proof',
+})
+
+const app = express()
+app.post('/x401/proof', express.json(), serviceProofEndpoint(verifier))
+app.get('/v1/prices', requireServiceProof(verifier, { tool: 'GetPrices' }), (req, res) => {
+  res.json({ agent: req.x401Agent })
+})
+```
+
+The SDK checks the owner's terms against the agent card (`POLICY_BLOCKED`), but it counts no limits itself:
+`POLICY_LIMIT_EXCEEDED` is only returned when the service passes a `checkPolicy` hook that counts them (for
+example a daily amount per agent) from its own records.
+The proof token is a bearer token: keep it out of logs and send it only over TLS. Tool amounts are
+`{ value: "125.50", currency: "MYR" }` (the value as text). The in-memory stores are for one process; with more than one instance pass shared stores
+(`stores: { challenges, tokens, actions }`). See `docs/04-api-reference-server.md` and the
+wire contract §7 to §15.
+
 ## Example
 
 A runnable Express resource server is in [`examples/express-resource-server.ts`](./examples/express-resource-server.ts).
 
 See the repository [`docs/`](../../docs) for the API reference, configuration, and the
-LOCKED wire contract (`docs/08-wire-contract.md`).
+wire contract (`docs/08-wire-contract.md`: version 1 locked, version 2 draft).

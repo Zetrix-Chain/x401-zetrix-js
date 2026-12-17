@@ -227,7 +227,7 @@ describe("Oid4vpWalletClient.submitPresentation", () => {
   });
 
   it("sends the backend submit-body contract (presentation_id, vp_token, public keys)", async () => {
-    // Field names verified against openid4vp-verifier-be SubmitPresentationReqDto:
+    // Field names verified against the OID4VP verifier backend SubmitPresentationReqDto:
     // presentation_id, vp_token, ed25519_public_key, bbs_public_key.
     vi.mocked(fetch).mockResolvedValue(submitResponse(payloadJson, signature, timestamp));
     const client = new Oid4vpWalletClient(CFG);

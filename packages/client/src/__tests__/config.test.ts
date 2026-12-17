@@ -48,6 +48,10 @@ describe("defineConfig", () => {
       proofRequestHeader: "X-Custom-Request",
       proofResponseHeader: "X-Custom-Response",
       oid4vpTimeoutMs: 5000,
+      // v2 fields, defaulted
+      flow: "oid4vp",
+      actionIdHeader: "X401-ACTION-ID",
+      proofPostTimeoutMs: 15000,
     });
   });
 });

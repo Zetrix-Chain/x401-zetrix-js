@@ -1,6 +1,6 @@
 {
   "name": "x401-zetrix-server",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "x401 identity-proof SDK for Zetrix — resource-server (Part A) challenge + verify (Node.js/TypeScript)",
   "author": "MyEG Services Berhad",
   "license": "MIT",
@@ -19,6 +19,7 @@
     "dist",
     "examples",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "main": "dist/index.js",

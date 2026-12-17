@@ -87,3 +87,44 @@ sequenceDiagram
 
 > Note: the client never verifies the HMAC — it relays the backend's signed result. The
 > server never talks to the wallet — the agent shuttles headers between the two legs.
+
+## x401 v2: the one AVG flow (server side)
+
+Version 2 (contract §7 to §15) runs next to v1. The service uses `X401ServiceVerifier`; the agent's
+wallet answers with the client SDK. Every check below fails closed.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant A as Agent (wallet)
+    participant S as Service (X401ServiceVerifier)
+    participant R as Zetrix Registry
+    participant G as AVG
+    A->>S: tool call + X401-ACTION-ID
+    S->>R: GET agent card by service DID (cached 60 s)
+    R-->>S: zetrix.policy (tools per tier)
+    Note over S: tool listed? action id a UUID, not run before?
+    S->>G: POST /v1/challenge { tier, actionId (Tier 1-4), amount (3-4), destination (4) }
+    G-->>S: 201 challenge
+    S-->>A: 401 + PROOF-REQUEST { x401Version: 2, challenge, proofEndpoint }
+    A->>S: POST proofEndpoint { challengeId, presentation, proof, holderPublicKey }
+    S->>G: POST /v1/verify (the four fields, unchanged)
+    G-->>S: 200 { verdict (ES256 JWS) }
+    Note over S: verdict checks (JWKS); Tier 1-4: owner's terms vs card, service limits
+    S-->>A: 200 { proofToken, expiresIn }
+    A->>S: tool call + X401-ACTION-ID + PROOF-RESPONSE { challengeId, proofToken }
+    Note over S: token check; action id claimed once per agent
+    S-->>A: tool result
+```
+
+Where the tier is checked:
+
+| Step | Check | Refusal |
+|---|---|---|
+| Call, before a challenge | `X401-ACTION-ID` is a UUID (compared in lower case). | `ACTION_ID_MISSING` |
+| Call, before a challenge | The tool is on the service's agent card (not a recovery tool), and the entry is Listed; its tier comes from the card. | `TOOL_NOT_LISTED`, `REGISTRY_UNAVAILABLE` |
+| Call, before a challenge | Tier 3 and 4: the amount, Tier 4: the destination, are in the documented form. The action id has not run. | `INVALID_REQUEST`, `ACTION_ID_REUSED` |
+| AVG challenge and verify | AVG applies the tier's rules from the same card and checks the PolicyVC. | AVG DENY reason |
+| Verdict | Signature, issuer, audience, expiry, challenge, action id, tier and service DID. | `VERDICT_INVALID` |
+| Verdict, Tier 1 to 4 | The tool is enabled in the owner's terms and every card setting has a value of the right type; then the service's own `checkPolicy`. | `POLICY_BLOCKED` + `detail`, `POLICY_LIMIT_EXCEEDED` |
+| Repeated call | Tier 0: a reusable token, Tier 0 tools only. Tier 1 to 4: single use, same tool, action id, amount and destination. | `PROOF_TOKEN_INVALID` |

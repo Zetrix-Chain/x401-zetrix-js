@@ -15,7 +15,7 @@ const baseCfg: ResolvedX401Config = {
   proofResponseHeader: "PROOF-RESPONSE",
 };
 
-// Real openid4vp-verifier-be response: ResponseWrapper<CreateVerificationResponseDto> (camelCase).
+// Real OID4VP verifier backend response: ResponseWrapper<CreateVerificationResponseDto> (camelCase).
 const backendResponse = {
   object: {
     presentationId: "pres_abc123",

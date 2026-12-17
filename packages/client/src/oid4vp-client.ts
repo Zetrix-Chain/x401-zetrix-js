@@ -156,7 +156,7 @@ export class Oid4vpWalletClient {
       response = await fetch(def.responseUri, {
         method: "POST",
         headers: { "Content-Type": "application/json", ...authHeaders },
-        // Field names per openid4vp-verifier-be `SubmitPresentationReqDto`
+        // Field names per the OID4VP verifier backend `SubmitPresentationReqDto`
         // (presentation_id, vp_token, ed25519_public_key, bbs_public_key). `holder_binding`
         // is not in the DTO (backend ignores unknown fields) but is kept for wallets that
         // still consume it; holder authentication is carried by the X-Wallet-* headers above.

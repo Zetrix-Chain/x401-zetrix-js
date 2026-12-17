@@ -42,3 +42,18 @@ export interface VcProofProvider {
     presentationSubmission: Record<string, unknown>;
   }>;
 }
+
+/**
+ * x401 v2 (service-verified flow): makes the VP that answers a service's challenge. The wallet implements it
+ * (with the Agent Cert and, when asked, the PolicyVC), after its own checks of the Service Cert and the owner's
+ * consent; the SDK has already checked the challenge against the service card. The VP must be bound to `challenge.nonce`.
+ */
+export interface PresentationProvider {
+  createPresentation(input: {
+    /** AVG's challenge, unchanged. */
+    challenge: Record<string, unknown>;
+    holderDid: string;
+    /** challenge.service.did */
+    serviceDid: string;
+  }): Promise<unknown>;
+}

@@ -6,7 +6,7 @@
 
 ```
 x401-zetrix-js/
-├── docs/                          numbered guides + README index + superpowers/{specs,plans}
+├── docs/                          numbered guides + README index + vectors/
 ├── packages/
 │   ├── server/                    npm: x401-zetrix-server   (Part A — RS verifier)
 │   │   ├── src/

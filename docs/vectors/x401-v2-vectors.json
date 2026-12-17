@@ -1,0 +1,278 @@
+{
+  "description": "FROZEN x401 v2 test vectors (docs/08-wire-contract.md, sections 7 to 15). challengeHash is copied verbatim from the AVG challenge-hash vectors (generated there with Python, independent of Node). The holder key is a TEST key made from a fixed text; never use it for anything real. Ed25519 signatures are deterministic, so every value here must reproduce exactly.",
+  "holder": {
+    "description": "Test holder. seedHex = SHA-256 of the UTF-8 text in seedText. holderPublicKey = hex(b0 01 || rawPublicKey) || first 4 bytes of SHA-256(SHA-256(b0 01 || rawPublicKey)). holderDid = did:zid: + rawPublicKeyHex. zetrixPrivateKey = base58(da 37 9f 01 || seed || 00 || first 4 bytes of SHA-256(SHA-256(those 37 bytes))).",
+    "seedText": "x401-v2 test holder key - test vectors only, never use for real",
+    "seedHex": "dfcbfa1cf7e11976b3aaa17ee0e002fbeb7723676fdd8ac767c17cd525f510cd",
+    "rawPublicKeyHex": "9546d34a2f416dbe46905f404987c5637274a4ba55fc22d933e5b0249ca81ce4",
+    "holderPublicKey": "b0019546d34a2f416dbe46905f404987c5637274a4ba55fc22d933e5b0249ca81ce4d4d2d6a5",
+    "holderDid": "did:zid:9546d34a2f416dbe46905f404987c5637274a4ba55fc22d933e5b0249ca81ce4",
+    "zetrixPrivateKey": "privBzAkToRPfeouHyph2cXXqt4Gkgeekva1KH9gnXijXQmHGz8i2tN5"
+  },
+  "challengeHash": [
+    {
+      "name": "tier0-minimal",
+      "description": "Request 1: Tier 0, absent fields are returned as null and are hashed as null.",
+      "challenge": {
+        "challengeId": "6f1c8c0e-0f64-4c33-9d6e-7f6f7b1f7a10",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2U",
+        "createdAt": "2026-12-10T08:00:00.000Z",
+        "expiresAt": "2026-12-10T08:05:00.000Z",
+        "tier": 0,
+        "actionId": null,
+        "credentials": [
+          {
+            "type": "agentCert",
+            "accepted": [
+              {
+                "level": "verified",
+                "templateId": "tpl-verified",
+                "issuerDid": "did:zid:issuer-example"
+              },
+              {
+                "level": "basic",
+                "templateId": "tpl-basic",
+                "issuerDid": "did:zid:issuer-example"
+              }
+            ],
+            "acceptedIdIssuers": [
+              "mydigitalid",
+              "onfido"
+            ]
+          }
+        ],
+        "requestedClaims": [
+          "agentName",
+          "ownerVerified",
+          "evidenceProvider",
+          "evidenceAssuranceLevel",
+          "evidenceDate"
+        ],
+        "service": {
+          "name": "Example Service",
+          "did": "did:zid:service-1"
+        },
+        "amount": null,
+        "destination": null,
+        "ageCheck": null
+      },
+      "canonical": "{\"actionId\":null,\"ageCheck\":null,\"amount\":null,\"challengeId\":\"6f1c8c0e-0f64-4c33-9d6e-7f6f7b1f7a10\",\"createdAt\":\"2026-12-10T08:00:00.000Z\",\"credentials\":[{\"accepted\":[{\"issuerDid\":\"did:zid:issuer-example\",\"level\":\"verified\",\"templateId\":\"tpl-verified\"},{\"issuerDid\":\"did:zid:issuer-example\",\"level\":\"basic\",\"templateId\":\"tpl-basic\"}],\"acceptedIdIssuers\":[\"mydigitalid\",\"onfido\"],\"type\":\"agentCert\"}],\"destination\":null,\"expiresAt\":\"2026-12-10T08:05:00.000Z\",\"nonce\":\"bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2U\",\"requestedClaims\":[\"agentName\",\"ownerVerified\",\"evidenceProvider\",\"evidenceAssuranceLevel\",\"evidenceDate\"],\"service\":{\"did\":\"did:zid:service-1\",\"name\":\"Example Service\"},\"tier\":0}",
+      "sha256": "c41a34ce0ce7b94f34369a9027d78ad8ff96d9b4bdf3b41262ef4bb48d474bfc"
+    },
+    {
+      "name": "tier4-amount-destination",
+      "description": "Tier 4 payout: amount, destination and the age gate.",
+      "challenge": {
+        "challengeId": "6f1c8c0e-0f64-4c33-9d6e-7f6f7b1f7a10",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2U",
+        "createdAt": "2026-12-10T08:00:00.000Z",
+        "expiresAt": "2026-12-10T08:05:00.000Z",
+        "tier": 4,
+        "actionId": "0b6b3b3a-5b8a-4f0e-9c52-0c1c4f2f7d11",
+        "credentials": [
+          {
+            "type": "agentCert",
+            "accepted": [
+              {
+                "level": "verified",
+                "templateId": "tpl-verified",
+                "issuerDid": "did:zid:issuer-example"
+              }
+            ],
+            "acceptedIdIssuers": [
+              "mydigitalid",
+              "onfido"
+            ]
+          },
+          {
+            "type": "identityVc",
+            "idTypes": [
+              "National ID",
+              "Passport"
+            ],
+            "issuingCountries": [
+              "MYS"
+            ]
+          },
+          {
+            "type": "policyVc"
+          }
+        ],
+        "requestedClaims": [
+          "agentName",
+          "ownerVerified",
+          "evidenceProvider",
+          "evidenceAssuranceLevel",
+          "evidenceDate",
+          "ownerIdType",
+          "issuingCountry"
+        ],
+        "service": {
+          "name": "Example Exchange",
+          "did": "did:zid:service-1"
+        },
+        "amount": {
+          "valued": true,
+          "value": "1000.00",
+          "currency": "MYR"
+        },
+        "destination": "Maybank ...1234",
+        "ageCheck": {
+          "claim": "dob",
+          "predicate": "ageOver",
+          "value": 18,
+          "cutoffDate": "2008-12-10"
+        }
+      },
+      "canonical": "{\"actionId\":\"0b6b3b3a-5b8a-4f0e-9c52-0c1c4f2f7d11\",\"ageCheck\":{\"claim\":\"dob\",\"cutoffDate\":\"2008-12-10\",\"predicate\":\"ageOver\",\"value\":18},\"amount\":{\"currency\":\"MYR\",\"value\":\"1000.00\",\"valued\":true},\"challengeId\":\"6f1c8c0e-0f64-4c33-9d6e-7f6f7b1f7a10\",\"createdAt\":\"2026-12-10T08:00:00.000Z\",\"credentials\":[{\"accepted\":[{\"issuerDid\":\"did:zid:issuer-example\",\"level\":\"verified\",\"templateId\":\"tpl-verified\"}],\"acceptedIdIssuers\":[\"mydigitalid\",\"onfido\"],\"type\":\"agentCert\"},{\"idTypes\":[\"National ID\",\"Passport\"],\"issuingCountries\":[\"MYS\"],\"type\":\"identityVc\"},{\"type\":\"policyVc\"}],\"destination\":\"Maybank ...1234\",\"expiresAt\":\"2026-12-10T08:05:00.000Z\",\"nonce\":\"bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2U\",\"requestedClaims\":[\"agentName\",\"ownerVerified\",\"evidenceProvider\",\"evidenceAssuranceLevel\",\"evidenceDate\",\"ownerIdType\",\"issuingCountry\"],\"service\":{\"did\":\"did:zid:service-1\",\"name\":\"Example Exchange\"},\"tier\":4}",
+      "sha256": "07c36f40b6ca182593cbad13c392fb4221dd755ef03e5049810173af8009d073"
+    },
+    {
+      "name": "non-ascii-text",
+      "description": "Non-ASCII text (accents, CJK, an emoji outside the BMP) is written as raw UTF-8, not escaped.",
+      "challenge": {
+        "challengeId": "6f1c8c0e-0f64-4c33-9d6e-7f6f7b1f7a10",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2U",
+        "createdAt": "2026-12-10T08:00:00.000Z",
+        "expiresAt": "2026-12-10T08:05:00.000Z",
+        "tier": 4,
+        "actionId": "0b6b3b3a-5b8a-4f0e-9c52-0c1c4f2f7d11",
+        "credentials": [
+          {
+            "type": "agentCert",
+            "accepted": [
+              {
+                "level": "verified",
+                "templateId": "tpl-verified",
+                "issuerDid": "did:zid:issuer-example"
+              }
+            ],
+            "acceptedIdIssuers": [
+              "mydigitalid",
+              "onfido"
+            ]
+          },
+          {
+            "type": "policyVc"
+          }
+        ],
+        "requestedClaims": [
+          "agentName",
+          "ownerVerified",
+          "evidenceProvider",
+          "evidenceAssuranceLevel",
+          "evidenceDate"
+        ],
+        "service": {
+          "name": "Kedai Émas 金店 🚀",
+          "did": "did:zid:service-2"
+        },
+        "amount": {
+          "valued": true,
+          "value": "88.80",
+          "currency": "USDT"
+        },
+        "destination": "Jalan Sultan Ismail, Kuala Lumpur — 测试 café",
+        "ageCheck": null
+      },
+      "canonical": "{\"actionId\":\"0b6b3b3a-5b8a-4f0e-9c52-0c1c4f2f7d11\",\"ageCheck\":null,\"amount\":{\"currency\":\"USDT\",\"value\":\"88.80\",\"valued\":true},\"challengeId\":\"6f1c8c0e-0f64-4c33-9d6e-7f6f7b1f7a10\",\"createdAt\":\"2026-12-10T08:00:00.000Z\",\"credentials\":[{\"accepted\":[{\"issuerDid\":\"did:zid:issuer-example\",\"level\":\"verified\",\"templateId\":\"tpl-verified\"}],\"acceptedIdIssuers\":[\"mydigitalid\",\"onfido\"],\"type\":\"agentCert\"},{\"type\":\"policyVc\"}],\"destination\":\"Jalan Sultan Ismail, Kuala Lumpur — 测试 café\",\"expiresAt\":\"2026-12-10T08:05:00.000Z\",\"nonce\":\"bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2U\",\"requestedClaims\":[\"agentName\",\"ownerVerified\",\"evidenceProvider\",\"evidenceAssuranceLevel\",\"evidenceDate\"],\"service\":{\"did\":\"did:zid:service-2\",\"name\":\"Kedai Émas 金店 🚀\"},\"tier\":4}",
+      "sha256": "c94dc4cd5df001fe594edbd21ae4aec1706b53ac77041ee386373f8e0cfde328"
+    },
+    {
+      "name": "escaped-characters",
+      "description": "Quote, backslash and control characters are escaped as RFC 8785 says (\\\" \\ \n \t \u0001); DEL and '/' are not.",
+      "challenge": {
+        "challengeId": "6f1c8c0e-0f64-4c33-9d6e-7f6f7b1f7a10",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2U",
+        "createdAt": "2026-12-10T08:00:00.000Z",
+        "expiresAt": "2026-12-10T08:05:00.000Z",
+        "tier": 3,
+        "actionId": "0b6b3b3a-5b8a-4f0e-9c52-0c1c4f2f7d11",
+        "credentials": [
+          {
+            "type": "agentCert",
+            "accepted": [
+              {
+                "level": "verified",
+                "templateId": "tpl-verified",
+                "issuerDid": "did:zid:issuer-example"
+              }
+            ],
+            "acceptedIdIssuers": [
+              "mydigitalid",
+              "onfido"
+            ]
+          },
+          {
+            "type": "policyVc"
+          }
+        ],
+        "requestedClaims": [
+          "agentName",
+          "ownerVerified",
+          "evidenceProvider",
+          "evidenceAssuranceLevel",
+          "evidenceDate"
+        ],
+        "service": {
+          "name": "Say \"hi\" \\ Shop\n\ttab\u0001 a/b ",
+          "did": "did:zid:service-3"
+        },
+        "amount": {
+          "valued": false
+        },
+        "destination": null,
+        "ageCheck": null
+      },
+      "canonical": "{\"actionId\":\"0b6b3b3a-5b8a-4f0e-9c52-0c1c4f2f7d11\",\"ageCheck\":null,\"amount\":{\"valued\":false},\"challengeId\":\"6f1c8c0e-0f64-4c33-9d6e-7f6f7b1f7a10\",\"createdAt\":\"2026-12-10T08:00:00.000Z\",\"credentials\":[{\"accepted\":[{\"issuerDid\":\"did:zid:issuer-example\",\"level\":\"verified\",\"templateId\":\"tpl-verified\"}],\"acceptedIdIssuers\":[\"mydigitalid\",\"onfido\"],\"type\":\"agentCert\"},{\"type\":\"policyVc\"}],\"destination\":null,\"expiresAt\":\"2026-12-10T08:05:00.000Z\",\"nonce\":\"bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2U\",\"requestedClaims\":[\"agentName\",\"ownerVerified\",\"evidenceProvider\",\"evidenceAssuranceLevel\",\"evidenceDate\"],\"service\":{\"did\":\"did:zid:service-3\",\"name\":\"Say \\\"hi\\\" \\\\ Shop\\n\\ttab\\u0001 a/b \"},\"tier\":3}",
+      "sha256": "056bf5add709efbf4095775ed0c861bc8588f48e3b8b0231a65612610ff1b155"
+    }
+  ],
+  "proof": [
+    {
+      "name": "proof-tier0-minimal",
+      "challengeVector": "tier0-minimal",
+      "header": "{\"alg\":\"EdDSA\",\"typ\":\"JWT\"}",
+      "payload": "{\"challenge\":\"c41a34ce0ce7b94f34369a9027d78ad8ff96d9b4bdf3b41262ef4bb48d474bfc\",\"holder\":\"did:zid:9546d34a2f416dbe46905f404987c5637274a4ba55fc22d933e5b0249ca81ce4\"}",
+      "signingInput": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJjaGFsbGVuZ2UiOiJjNDFhMzRjZTBjZTdiOTRmMzQzNjlhOTAyN2Q3OGFkOGZmOTZkOWI0YmRmM2I0MTI2MmVmNGJiNDhkNDc0YmZjIiwiaG9sZGVyIjoiZGlkOnppZDo5NTQ2ZDM0YTJmNDE2ZGJlNDY5MDVmNDA0OTg3YzU2MzcyNzRhNGJhNTVmYzIyZDkzM2U1YjAyNDljYTgxY2U0In0",
+      "signatureHex": "0669e519d961ac00212d6eb14baf3af82c73ac097a4acd262585302bb0fc112578ce621ef8bfea9d1470eea87bf30ec5bf7acc0f07c3bdc789bd4516f9298e0e",
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJjaGFsbGVuZ2UiOiJjNDFhMzRjZTBjZTdiOTRmMzQzNjlhOTAyN2Q3OGFkOGZmOTZkOWI0YmRmM2I0MTI2MmVmNGJiNDhkNDc0YmZjIiwiaG9sZGVyIjoiZGlkOnppZDo5NTQ2ZDM0YTJmNDE2ZGJlNDY5MDVmNDA0OTg3YzU2MzcyNzRhNGJhNTVmYzIyZDkzM2U1YjAyNDljYTgxY2U0In0.BmnlGdlhrAAhLW6xS686-CxzrAl6Ss0mJYUwK7D8ESV4zmIe-L_qnRRw7qh78w7Fv3rMDwfDvceJvUUW-SmODg",
+      "proofWalletForm": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJjaGFsbGVuZ2UiOiJjNDFhMzRjZTBjZTdiOTRmMzQzNjlhOTAyN2Q3OGFkOGZmOTZkOWI0YmRmM2I0MTI2MmVmNGJiNDhkNDc0YmZjIiwiaG9sZGVyIjoiZGlkOnppZDo5NTQ2ZDM0YTJmNDE2ZGJlNDY5MDVmNDA0OTg3YzU2MzcyNzRhNGJhNTVmYzIyZDkzM2U1YjAyNDljYTgxY2U0In0.MDY2OWU1MTlkOTYxYWMwMDIxMmQ2ZWIxNGJhZjNhZjgyYzczYWMwOTdhNGFjZDI2MjU4NTMwMmJiMGZjMTEyNTc4Y2U2MjFlZjhiZmVhOWQxNDcwZWVhODdiZjMwZWM1YmY3YWNjMGYwN2MzYmRjNzg5YmQ0NTE2ZjkyOThlMGU"
+    },
+    {
+      "name": "proof-tier4-amount-destination",
+      "challengeVector": "tier4-amount-destination",
+      "header": "{\"alg\":\"EdDSA\",\"typ\":\"JWT\"}",
+      "payload": "{\"challenge\":\"07c36f40b6ca182593cbad13c392fb4221dd755ef03e5049810173af8009d073\",\"holder\":\"did:zid:9546d34a2f416dbe46905f404987c5637274a4ba55fc22d933e5b0249ca81ce4\"}",
+      "signingInput": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJjaGFsbGVuZ2UiOiIwN2MzNmY0MGI2Y2ExODI1OTNjYmFkMTNjMzkyZmI0MjIxZGQ3NTVlZjAzZTUwNDk4MTAxNzNhZjgwMDlkMDczIiwiaG9sZGVyIjoiZGlkOnppZDo5NTQ2ZDM0YTJmNDE2ZGJlNDY5MDVmNDA0OTg3YzU2MzcyNzRhNGJhNTVmYzIyZDkzM2U1YjAyNDljYTgxY2U0In0",
+      "signatureHex": "d14e48179d7b3297f78f873c9208246074ca07d0e8c8cd7a43f8bc56065ca190224e3afba4e671a72e7ef35ed9033885595b72284adc035c6cf790d0d304a604",
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJjaGFsbGVuZ2UiOiIwN2MzNmY0MGI2Y2ExODI1OTNjYmFkMTNjMzkyZmI0MjIxZGQ3NTVlZjAzZTUwNDk4MTAxNzNhZjgwMDlkMDczIiwiaG9sZGVyIjoiZGlkOnppZDo5NTQ2ZDM0YTJmNDE2ZGJlNDY5MDVmNDA0OTg3YzU2MzcyNzRhNGJhNTVmYzIyZDkzM2U1YjAyNDljYTgxY2U0In0.0U5IF517Mpf3j4c8kggkYHTKB9DoyM16Q_i8VgZcoZAiTjr7pOZxpy5-817ZAziFWVtyKErcA1xs95DQ0wSmBA",
+      "proofWalletForm": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJjaGFsbGVuZ2UiOiIwN2MzNmY0MGI2Y2ExODI1OTNjYmFkMTNjMzkyZmI0MjIxZGQ3NTVlZjAzZTUwNDk4MTAxNzNhZjgwMDlkMDczIiwiaG9sZGVyIjoiZGlkOnppZDo5NTQ2ZDM0YTJmNDE2ZGJlNDY5MDVmNDA0OTg3YzU2MzcyNzRhNGJhNTVmYzIyZDkzM2U1YjAyNDljYTgxY2U0In0.ZDE0ZTQ4MTc5ZDdiMzI5N2Y3OGY4NzNjOTIwODI0NjA3NGNhMDdkMGU4YzhjZDdhNDNmOGJjNTYwNjVjYTE5MDIyNGUzYWZiYTRlNjcxYTcyZTdlZjM1ZWQ5MDMzODg1NTk1YjcyMjg0YWRjMDM1YzZjZjc5MGQwZDMwNGE2MDQ"
+    }
+  ],
+  "proofRequest": {
+    "description": "Example PROOF-REQUEST v2 (the tier4 challenge). The header value is base64url (no padding) of the UTF-8 JSON. A parser must not depend on these exact bytes (any serializer may reorder keys); after decoding, JCS(challenge) must give the challengeHash value of the same challenge.",
+    "json": "{\"x401Version\":2,\"challenge\":{\"challengeId\":\"6f1c8c0e-0f64-4c33-9d6e-7f6f7b1f7a10\",\"nonce\":\"bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2U\",\"createdAt\":\"2026-12-10T08:00:00.000Z\",\"expiresAt\":\"2026-12-10T08:05:00.000Z\",\"tier\":4,\"actionId\":\"0b6b3b3a-5b8a-4f0e-9c52-0c1c4f2f7d11\",\"credentials\":[{\"type\":\"agentCert\",\"accepted\":[{\"level\":\"verified\",\"templateId\":\"tpl-verified\",\"issuerDid\":\"did:zid:issuer-example\"}],\"acceptedIdIssuers\":[\"mydigitalid\",\"onfido\"]},{\"type\":\"identityVc\",\"idTypes\":[\"National ID\",\"Passport\"],\"issuingCountries\":[\"MYS\"]},{\"type\":\"policyVc\"}],\"requestedClaims\":[\"agentName\",\"ownerVerified\",\"evidenceProvider\",\"evidenceAssuranceLevel\",\"evidenceDate\",\"ownerIdType\",\"issuingCountry\"],\"service\":{\"name\":\"Example Exchange\",\"did\":\"did:zid:service-1\"},\"amount\":{\"valued\":true,\"value\":\"1000.00\",\"currency\":\"MYR\"},\"destination\":\"Maybank ...1234\",\"ageCheck\":{\"claim\":\"dob\",\"predicate\":\"ageOver\",\"value\":18,\"cutoffDate\":\"2008-12-10\"}},\"proofEndpoint\":\"https://api.example-service.test/x401/proof\"}",
+    "headerValue": "eyJ4NDAxVmVyc2lvbiI6MiwiY2hhbGxlbmdlIjp7ImNoYWxsZW5nZUlkIjoiNmYxYzhjMGUtMGY2NC00YzMzLTlkNmUtN2Y2ZjdiMWY3YTEwIiwibm9uY2UiOiJibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlUiLCJjcmVhdGVkQXQiOiIyMDI2LTEyLTEwVDA4OjAwOjAwLjAwMFoiLCJleHBpcmVzQXQiOiIyMDI2LTEyLTEwVDA4OjA1OjAwLjAwMFoiLCJ0aWVyIjo0LCJhY3Rpb25JZCI6IjBiNmIzYjNhLTViOGEtNGYwZS05YzUyLTBjMWM0ZjJmN2QxMSIsImNyZWRlbnRpYWxzIjpbeyJ0eXBlIjoiYWdlbnRDZXJ0IiwiYWNjZXB0ZWQiOlt7ImxldmVsIjoidmVyaWZpZWQiLCJ0ZW1wbGF0ZUlkIjoidHBsLXZlcmlmaWVkIiwiaXNzdWVyRGlkIjoiZGlkOnppZDppc3N1ZXItZXhhbXBsZSJ9XSwiYWNjZXB0ZWRJZElzc3VlcnMiOlsibXlkaWdpdGFsaWQiLCJvbmZpZG8iXX0seyJ0eXBlIjoiaWRlbnRpdHlWYyIsImlkVHlwZXMiOlsiTmF0aW9uYWwgSUQiLCJQYXNzcG9ydCJdLCJpc3N1aW5nQ291bnRyaWVzIjpbIk1ZUyJdfSx7InR5cGUiOiJwb2xpY3lWYyJ9XSwicmVxdWVzdGVkQ2xhaW1zIjpbImFnZW50TmFtZSIsIm93bmVyVmVyaWZpZWQiLCJldmlkZW5jZVByb3ZpZGVyIiwiZXZpZGVuY2VBc3N1cmFuY2VMZXZlbCIsImV2aWRlbmNlRGF0ZSIsIm93bmVySWRUeXBlIiwiaXNzdWluZ0NvdW50cnkiXSwic2VydmljZSI6eyJuYW1lIjoiRXhhbXBsZSBFeGNoYW5nZSIsImRpZCI6ImRpZDp6aWQ6c2VydmljZS0xIn0sImFtb3VudCI6eyJ2YWx1ZWQiOnRydWUsInZhbHVlIjoiMTAwMC4wMCIsImN1cnJlbmN5IjoiTVlSIn0sImRlc3RpbmF0aW9uIjoiTWF5YmFuayAuLi4xMjM0IiwiYWdlQ2hlY2siOnsiY2xhaW0iOiJkb2IiLCJwcmVkaWNhdGUiOiJhZ2VPdmVyIiwidmFsdWUiOjE4LCJjdXRvZmZEYXRlIjoiMjAwOC0xMi0xMCJ9fSwicHJvb2ZFbmRwb2ludCI6Imh0dHBzOi8vYXBpLmV4YW1wbGUtc2VydmljZS50ZXN0L3g0MDEvcHJvb2YifQ",
+    "challengeVector": "tier4-amount-destination"
+  },
+  "proofResponse": {
+    "description": "Example PROOF-RESPONSE v2. The proofToken is opaque to the agent; this value is an example only.",
+    "json": "{\"x401Version\":2,\"challengeId\":\"6f1c8c0e-0f64-4c33-9d6e-7f6f7b1f7a10\",\"proofToken\":\"pt_test_0123456789abcdef\"}",
+    "headerValue": "eyJ4NDAxVmVyc2lvbiI6MiwiY2hhbGxlbmdlSWQiOiI2ZjFjOGMwZS0wZjY0LTRjMzMtOWQ2ZS03ZjZmN2IxZjdhMTAiLCJwcm9vZlRva2VuIjoicHRfdGVzdF8wMTIzNDU2Nzg5YWJjZGVmIn0"
+  },
+  "proofPost": {
+    "description": "Example body the agent POSTs to proofEndpoint for the tier0 challenge. presentation is shortened to a placeholder; the real one is the VP from the wallet.",
+    "body": {
+      "challengeId": "6f1c8c0e-0f64-4c33-9d6e-7f6f7b1f7a10",
+      "presentation": {
+        "holder": "did:zid:9546d34a2f416dbe46905f404987c5637274a4ba55fc22d933e5b0249ca81ce4",
+        "verifiableCredential": [
+          "<Agent Cert>"
+        ]
+      },
+      "proof": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJjaGFsbGVuZ2UiOiJjNDFhMzRjZTBjZTdiOTRmMzQzNjlhOTAyN2Q3OGFkOGZmOTZkOWI0YmRmM2I0MTI2MmVmNGJiNDhkNDc0YmZjIiwiaG9sZGVyIjoiZGlkOnppZDo5NTQ2ZDM0YTJmNDE2ZGJlNDY5MDVmNDA0OTg3YzU2MzcyNzRhNGJhNTVmYzIyZDkzM2U1YjAyNDljYTgxY2U0In0.BmnlGdlhrAAhLW6xS686-CxzrAl6Ss0mJYUwK7D8ESV4zmIe-L_qnRRw7qh78w7Fv3rMDwfDvceJvUUW-SmODg",
+      "holderPublicKey": "b0019546d34a2f416dbe46905f404987c5637274a4ba55fc22d933e5b0249ca81ce4d4d2d6a5"
+    }
+  }
+}

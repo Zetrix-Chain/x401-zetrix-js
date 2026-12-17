@@ -42,7 +42,7 @@ export function createMockOid4vp(opts: MockOid4vpOptions): { fetch: FetchImpl } 
     const method = (init?.method ?? "GET").toUpperCase();
     const path = new URL(url).pathname;
 
-    // The real openid4vp-verifier-be wraps every response in ResponseWrapper<T>
+    // The real OID4VP verifier backend wraps every response in ResponseWrapper<T>
     // ({ object, messages, success }); the definition uses snake_case, and the sync-HMAC
     // submit returns the signed payload in a `signed_result` field (+ X-Callback-* headers).
 

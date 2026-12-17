@@ -33,7 +33,8 @@ one per side of the flow**:
 | 05 | [05-api-reference-client.md](05-api-reference-client.md) | Part B API: X401Wallet, Oid4vpWalletClient, parse/build/package, injected signer/VC, errors | Developers |
 | 06 | [06-configuration.md](06-configuration.md) | X401Config (server) + X401WalletConfig + injected HolderSigner/VcProofProvider (client) | Developers, DevOps |
 | 07 | [07-quickstart.md](07-quickstart.md) | 5-minute guides: wire `requireProof()` on the server + use `X401Wallet` on the client | New developers |
-| 08 | [08-wire-contract.md](08-wire-contract.md) | THE wire contract: headers, envelopes, HMAC, verify order, error codes, test vectors | Developers, Java-repo maintainers |
+| 08 | [08-wire-contract.md](08-wire-contract.md) | THE wire contract: v1 (headers, envelopes, HMAC, verify order, error codes, test vectors) and v2 draft (AVG challenge, proof endpoint, proof token; vectors in `vectors/x401-v2-vectors.json`) | Developers, Java-repo maintainers |
+
 
 ## Recommended reading order
 

@@ -180,3 +180,47 @@ export { renderProofResult } from "./result.js";
 
 export { InMemoryReplayGuard } from "./replay.js";
 export type { ReplayGuard } from "./replay.js";
+
+// ---- x401 v2: the one AVG flow (docs/08-wire-contract.md §7 to §15). Lives next to v1 (dual mode). ----
+export { X401ServiceVerifier } from "./v2/service-verifier.js";
+export type {
+  ToolCall,
+  CallResult,
+  RequestHeaders,
+  PolicyContext,
+  PolicyDecision,
+  ActionEvent,
+  ProblemEvent,
+  X401ServiceVerifierOptions,
+} from "./v2/service-verifier.js";
+export {
+  defineServiceConfig,
+  DEFAULT_ACTION_ID_HEADER,
+  DEFAULT_TIER0_TOKEN_TTL_SEC,
+  TIER0_TOKEN_TTL_RANGE,
+  TIER_N_TOKEN_TTL_SEC,
+} from "./v2/config.js";
+export type { X401ServiceConfig, ResolvedServiceConfig } from "./v2/config.js";
+export { X401V2Error, X401V2ErrorCode, statusOf as v2StatusOf, errorReply as v2ErrorReply } from "./v2/errors.js";
+export type { HttpReply, V2ErrorBody, X401V2ErrorExtra, X401V2ErrorOptions, PolicyBlockedDetail } from "./v2/errors.js";
+export { encodeProofRequestV2, decodeProofResponseV2 } from "./v2/headers.js";
+export type { ProofRequestV2 } from "./v2/headers.js";
+export { parseCardPolicy, RegistryToolCatalog } from "./v2/registry-card.js";
+export type { CatalogTool, SettingSpec, SettingKind, Tier, ToolLookup } from "./v2/registry-card.js";
+export { checkPolicyTerms } from "./v2/policy-check.js";
+export type { PolicyCheck } from "./v2/policy-check.js";
+export { VerdictVerifier } from "./v2/verdict.js";
+export type { VerdictPayload } from "./v2/verdict.js";
+export { InMemoryChallengeStore, InMemoryTokenStore, InMemoryActionLedger, DEFAULT_MAX_STORE_ENTRIES } from "./v2/stores.js";
+export type {
+  ChallengeStore,
+  TokenStore,
+  ActionLedger,
+  ChallengeRecord,
+  TokenRecord,
+  AgentInfo,
+  CallAmount,
+  InMemoryStoreOptions,
+} from "./v2/stores.js";
+export { requireServiceProof, serviceProofEndpoint } from "./v2/express.js";
+export type { RequireServiceProofOptions, ServiceRequestHandler } from "./v2/express.js";
